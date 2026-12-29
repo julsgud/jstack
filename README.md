@@ -41,16 +41,16 @@ Skills with nothing under **From** are jstack's own.
 | `system-design` | Design a concern that sets a precedent | |
 | `software-design` | Design philosophy for modules and interfaces | |
 | `ask-owner` | Ask the owner for a go, a pick or a review | |
-| `grilling` | Stress-test a plan or idea | Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) |
+| `grilling` | Stress-test a plan or idea | Adapted from [mattpocock/skills: grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) |
 | `review` | Code review of a pull request by two model families | |
 | `review-architecture` | Architecture review of a pull request | |
 | `verify` | Run a spec's verification checks | |
 | `prune-test` | Find tests worth deleting | |
-| `diagnosing-bugs` | Diagnosis loop for hard bugs and regressions | Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) |
-| `retro` | Retrospective on a session | Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) |
-| `writing-for-agents` | Writing skills, `AGENTS.md` and `CLAUDE.md` | Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) |
-| `diagram-design` | Diagrams as self-contained HTML and SVG | Vendored from [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design), reskinned |
-| `frontend-design` | Visual design for new or reshaped UI | Vendored from [anthropics/skills](https://github.com/anthropics/skills) |
+| `diagnosing-bugs` | Diagnosis loop for hard bugs and regressions | Adapted from [mattpocock/skills: diagnosing-bugs](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) |
+| `retro` | Retrospective on a session | Adapted from [mattpocock/skills: retro](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro) |
+| `writing-for-agents` | Writing skills, `AGENTS.md` and `CLAUDE.md` | Adapted from [mattpocock/skills: writing-for-agents](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) |
+| `diagram-design` | Diagrams as self-contained HTML and SVG | Vendored from [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design), reskinned |
+| `frontend-design` | Visual design for new or reshaped UI | Vendored from [anthropics/skills: frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 
 ## Licenses
 
