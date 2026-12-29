@@ -29,26 +29,28 @@ The skills hold no repo's facts. They read them from the **Agent skills** sectio
 
 ## Skills
 
-| Skill | Use |
-| --- | --- |
-| `playbooks` | Pick the steps for a piece of work, from plan to retro |
-| `plan` | Plan a change and get the owner's approval of a spec |
-| `plan-standard` | The format of plans, dives and decisions |
-| `dive` | Go deeper on one section of a plan |
-| `cut-plan` | Fold open dives back into the plan |
-| `system-design` | Design a concern that sets a precedent |
-| `software-design` | Design philosophy for modules and interfaces |
-| `ask-owner` | Ask the owner for a go, a pick or a review |
-| `grilling` | Stress-test a plan or idea |
-| `review` | Code review of a pull request by two model families |
-| `review-architecture` | Architecture review of a pull request |
-| `verify` | Run a spec's verification checks |
-| `prune-test` | Find tests worth deleting |
-| `diagnosing-bugs` | Diagnosis loop for hard bugs and regressions |
-| `retro` | Retrospective on a session |
-| `writing-for-agents` | Writing skills, `AGENTS.md` and `CLAUDE.md` |
-| `diagram-design` | Diagrams as self-contained HTML and SVG |
-| `frontend-design` | Visual design for new or reshaped UI |
+Skills with nothing under **From** are jstack's own.
+
+| Skill | Use | From |
+| --- | --- | --- |
+| `playbooks` | Pick the steps for a piece of work, from plan to retro | |
+| `plan` | Plan a change and get the owner's approval of a spec | |
+| `plan-standard` | The format of plans, dives and decisions | |
+| `dive` | Go deeper on one section of a plan | |
+| `cut-plan` | Fold open dives back into the plan | |
+| `system-design` | Design a concern that sets a precedent | |
+| `software-design` | Design philosophy for modules and interfaces | |
+| `ask-owner` | Ask the owner for a go, a pick or a review | |
+| `grilling` | Stress-test a plan or idea | Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) |
+| `review` | Code review of a pull request by two model families | |
+| `review-architecture` | Architecture review of a pull request | |
+| `verify` | Run a spec's verification checks | |
+| `prune-test` | Find tests worth deleting | |
+| `diagnosing-bugs` | Diagnosis loop for hard bugs and regressions | Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) |
+| `retro` | Retrospective on a session | Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) |
+| `writing-for-agents` | Writing skills, `AGENTS.md` and `CLAUDE.md` | Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) |
+| `diagram-design` | Diagrams as self-contained HTML and SVG | Vendored from [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design), reskinned |
+| `frontend-design` | Visual design for new or reshaped UI | Vendored from [anthropics/skills](https://github.com/anthropics/skills) |
 
 ## Licenses
 
