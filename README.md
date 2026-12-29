@@ -6,15 +6,24 @@ agent that reads `.agents/skills/`.
 
 ## Install
 
-From the repo you want them in:
+From the repo you want them in, install jstack and the three skills it calls from other repos:
 
 ```sh
-bunx skills add julsgud/jstack --skill '*'
+bunx skills add julsgud/jstack --skill '*' --agent codex claude-code -y
+bunx skills add mattpocock/skills --skill grilling diagnosing-bugs writing-for-agents --agent codex claude-code -y
+bunx skills add anthropics/skills --skill frontend-design --agent codex claude-code -y
 ```
 
-Name skills with `--skill <name>...` to take only some. The installer pins each one in
-`skills-lock.json`; refresh them with `bunx skills update`. Don't edit an installed copy: change it
-here, then update.
+`dive` asks in rounds with `grilling`, `retro` writes in `writing-for-agents`'s style, and
+`frontend-design` is there for UI work. The installer pins every skill in `skills-lock.json`;
+refresh them with `bunx skills update`. Don't edit an installed copy: change a jstack skill here,
+then update.
+
+`machine-load` is about your machines, not a repo, so install it once per machine, for your user:
+
+```sh
+bunx skills add julsgud/jstack --skill machine-load -g --agent codex claude-code -y
+```
 
 ## What each repo supplies
 
@@ -29,7 +38,8 @@ The skills hold no repo's facts. They read them from the **Agent skills** sectio
 
 ## Skills
 
-Skills with nothing under **From** are jstack's own.
+Skills with nothing under **From** are jstack's own. The two forks are kept here because they
+differ from their originals on purpose.
 
 | Skill | Use | From |
 | --- | --- | --- |
@@ -41,24 +51,24 @@ Skills with nothing under **From** are jstack's own.
 | `system-design` | Design a concern that sets a precedent | |
 | `software-design` | Design philosophy for modules and interfaces | |
 | `ask-owner` | Ask the owner for a go, a pick or a review | |
-| `grilling` | Stress-test a plan or idea | Adapted from [mattpocock/skills: grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) |
 | `review` | Code review of a pull request by two model families | |
 | `review-architecture` | Architecture review of a pull request | |
 | `verify` | Run a spec's verification checks | |
 | `prune-test` | Find tests worth deleting | |
-| `diagnosing-bugs` | Diagnosis loop for hard bugs and regressions | Adapted from [mattpocock/skills: diagnosing-bugs](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) |
-| `retro` | Retrospective on a session | Adapted from [mattpocock/skills: retro](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro) |
-| `writing-for-agents` | Writing skills, `AGENTS.md` and `CLAUDE.md` | Adapted from [mattpocock/skills: writing-for-agents](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) |
-| `diagram-design` | Diagrams as self-contained HTML and SVG | Vendored from [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design), reskinned |
-| `frontend-design` | Visual design for new or reshaped UI | Vendored from [anthropics/skills: frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
+| `retro` | Retrospective on a session | Fork of [mattpocock/skills: retro](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro), without `disable-model-invocation`, so agents can run it |
+| `diagram-design` | Diagrams as self-contained HTML and SVG | Fork of [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design), reskinned to agent-os's web app |
+| `machine-load` | CPU, memory, disk and pressure of this machine and every linked T3 Code environment | |
+
+Installed from their own repos, not from here:
+
+| Skill | From |
+| --- | --- |
+| `grilling` | [mattpocock/skills: grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) |
+| `diagnosing-bugs` | [mattpocock/skills: diagnosing-bugs](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) |
+| `writing-for-agents` | [mattpocock/skills: writing-for-agents](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) |
+| `frontend-design` | [anthropics/skills: frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 
 ## Licenses
 
-jstack's own skills are MIT ([LICENSE](LICENSE)). These carry their own license beside them:
-
-- `diagnosing-bugs`, `grilling`, `retro` and `writing-for-agents` are adapted from
-  [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
-- `diagram-design` is vendored from [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)
-  (MIT), reskinned to agent-os's web app.
-- `frontend-design` is vendored from [anthropics/skills](https://github.com/anthropics/skills)
-  (Apache 2.0).
+jstack's own skills are MIT ([LICENSE](LICENSE)). The two forks carry their original MIT license
+beside them: `retro` (Matt Pocock) and `diagram-design` (Cathryn Lavery).
