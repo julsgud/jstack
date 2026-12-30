@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the commit list in each update reads jstack's history
       - uses: oven-sh/setup-bun@v2
       - name: Update each consumer
         run: |

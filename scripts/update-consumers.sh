@@ -6,8 +6,28 @@
 #
 # Only skills from julsgud/jstack move; skills from other sources stay at their pinned commit.
 # Only .agents/skills/ and skills-lock.json are committed: a repo's own .claude/skills/ stays as it is.
+# Each commit's body lists the jstack commits it brings, so the repo's own history says what changed.
 # Repo names are masked in GitHub Actions logs, since this repo's logs are public.
 set -euo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+git -C "$root" fetch -q origin main 2>/dev/null || true
+
+# The jstack commits that touched each skill whose hash changed between two lock files, oldest first.
+changes() {
+  local old=$1 new=$2 name from to skilldir hashes=""
+  for name in $(jq -r --slurpfile o "$old" '.skills | to_entries[]
+      | select(.value.source == "julsgud/jstack" and .value.computedHash != ($o[0].skills[.key].computedHash // "")) | .key' "$new"); do
+    to=$(jq -r --arg n "$name" '.skills[$n].commit' "$new")
+    from=$(jq -r --arg n "$name" '.skills[$n].commit // empty' "$old")
+    skilldir=$(dirname "$(jq -r --arg n "$name" '.skills[$n].skillPath' "$new")")
+    if [ -z "$from" ]; then echo "- new skill: $name"; continue; fi
+    hashes="$hashes $(git -C "$root" log --format=%H "$from..$to" -- "$skilldir" 2>/dev/null | tr '\n' ' ')"
+  done
+  # shellcheck disable=SC2086
+  [ -n "${hashes// /}" ] && git -C "$root" log --no-walk=sorted --reverse --format='- %s (%h)' $hashes
+  return 0
+}
 
 : "${JSTACK_CONSUMERS:?set JSTACK_CONSUMERS to the repos, space-separated}"
 : "${GH_TOKEN:?set GH_TOKEN to a token that can push to them}"
@@ -22,17 +42,19 @@ for repo in $JSTACK_CONSUMERS; do
   dir=$(mktemp -d)
   if ! (
     set -euo pipefail
-    git clone -q --depth 20 "https://x-access-token:${GH_TOKEN}@github.com/${repo}.git" "$dir"
-    cd "$dir"
+    git clone -q --depth 20 "https://x-access-token:${GH_TOKEN}@github.com/${repo}.git" "$dir/repo"
+    cd "$dir/repo"
     bunx --bun skills update --source julsgud/jstack -p -y > update.log 2>&1 || { tail -5 update.log; exit 1; }
     rm -f update.log
+    git show HEAD:skills-lock.json > "$dir/lock.old" 2>/dev/null || echo '{"skills":{}}' > "$dir/lock.old"
     git checkout -q -- .claude 2>/dev/null || true
     git clean -fdq -- .claude 2>/dev/null || true
     git add -A -- .agents/skills skills-lock.json
     if git diff --cached --quiet; then echo "repo $n: up to date"; exit 0; fi
-    if [ -n "${DRY_RUN:-}" ]; then echo "repo $n: would update"; git diff --cached --name-only; exit 0; fi
+    { printf 'chore(skills): update jstack to %s\n\n' "$sha"; changes "$dir/lock.old" skills-lock.json; } > "$dir/msg"
+    if [ -n "${DRY_RUN:-}" ]; then echo "repo $n: would update"; git diff --cached --name-only; sed 's/^/  | /' "$dir/msg"; exit 0; fi
     git -c user.name="Julio Gudino" -c user.email="12491708+julsgud@users.noreply.github.com" \
-      commit -q -m "chore(skills): update jstack to $sha"
+      commit -q -F "$dir/msg"
     git push -q origin HEAD:main || { git pull -q --rebase origin main && git push -q origin HEAD:main; }
     echo "repo $n: updated to $sha"
   ); then
