@@ -28,5 +28,5 @@ Leave out the author's reasoning and earlier review prose. A re-review gets the 
 
 - Post each reviewer's report on the issue as its own comment, headed `### <Opus|Sol|Grok> review of spec v<k>`. A re-review edits that reviewer's comment in place, so the issue holds only the latest report from each.
 - Check every BLOCK_PLAN finding against the line it cites. Only one that holds up forces a new spec version; BUILD_CHECKs go into Build's checklist.
-- **Rounds.** One review, then one re-review of the change, only when a BLOCK_PLAN changed the spec. Stop early when the re-review repeats the same issues. Anything still disputed goes to the owner at approval, not to a third round.
-- Review is done when both reports are in and no BLOCK_PLAN that holds up is left. A dismissed BLOCK_PLAN is listed for the owner at approval.
+- **Rounds.** One review, then one re-review of the change, only when a BLOCK_PLAN changed the spec. Stop early when the re-review repeats the same issues. A BLOCK_PLAN you accept goes into the spec before the approval ask, even in the last round: that version skips a third round, and the ask shows the change and names the reviewer it answers. Anything still disputed goes to the owner at approval, not to a third round.
+- Review is done when both reports are in and no BLOCK_PLAN that holds up is left. A dismissed or disputed BLOCK_PLAN is listed for the owner at approval, naming the reviewer still blocked.

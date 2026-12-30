@@ -18,6 +18,7 @@ Copy these into your todo list word for word. A skipped step stays there as `ski
 3. **Repro, bugs only.** Write a failing test or script that reproduces the bug. Post it with its output and the expected result. It becomes Build's first commit, and the spec's Checks list it.
 4. **Find what's missing.** List what the issue leaves unspecified, then sort each item:
    - a fact, or behaviour you can see by running something: look it up or run it, with subagents in parallel. Never ask the owner;
+   - a fact only the owner has (what they own, have set up or have already decided, such as an account or a domain): ask for that fact in one plain question, and make the call it settles yourself;
    - a design choice or a review pattern: find how at least two established systems or tools solve it, from their docs or source, and cite them. Our own code alone is not evidence;
    - a part that sets a precedent (a first use, a new boundary between apps, a new durable kind, as the `system-design` skill defines them) with no approved design in `docs/designs/`: stop, set `needs-you`, and propose to the owner a `Design:` issue run with `/system-design`, splitting off the parts of this issue that don't depend on it. Never settle a precedent inside a spec;
    - a reversible call you're confident about: decide it, and record it in Decisions as an assumption;
@@ -29,7 +30,7 @@ Copy these into your todo list word for word. A skipped step stays there as `ski
    - Mark the calls that can't be undone.
    - A tap answers. Variants behind a switcher only when a picture is cheaper than prose.
 6. **Decisions.** Post or update one `### Decisions` comment: one line per call, with the answer, who made it, and what it applies to. A later session resumes from it and never asks a recorded call again.
-7. **Spec.** Post the spec below as one `### Spec v<k>` comment. A new version edits that comment in place: it holds only the latest version, with no earlier text or change notes, since every agent that reads the issue loads it. GitHub's edit history keeps the old ones. A new version needs a new review and approval.
+7. **Spec.** Post the spec below as one `### Spec v<k>` comment. A new version edits that comment in place: it holds only the latest version, with no earlier text or change notes, since every agent that reads the issue loads it. GitHub's edit history keeps the old ones. A new version needs a new review and approval, except a last-round fix, as [review.md](review.md)'s **Rounds** says.
 8. **Review by two of Opus, Sol and Grok**, for every spec however small. The two families that didn't write the spec each review it on their own, as in [review.md](review.md): one review, and one re-review only when a verified BLOCK_PLAN changed it. A review of an older version doesn't count.
 9. **✋ Approval.** Set `needs-you` and ask as the `ask-owner` skill says, with a link to a page of the spec (a `show` widget in agent-os, an Artifact elsewhere), drawn with the `diagram-design` skill, skipping its **Confirm before drawing** pause, plus any blocking finding that was dismissed. Never send the owner a GitHub issue or comment link to read. The owner approves in plain words, such as "approve the spec", in reply to the ask that showed a version; record that version as `Approved: spec v<k>` in Decisions with a link to their words, with the line inline in the `gh` command that posts it (`--body` or `-f body=`, not a body file), since the castle's rings read it there. If the spec changed after that ask, ask again. Never approve for the owner.
 
@@ -62,7 +63,7 @@ Short: agents follow long plans less. A spec holds interfaces, decisions and fil
 **Verification.** <each check: a scenario on the real thing, the evidence it saves, and "Pass when ...". The verify skill runs it. Browser end-to-end only for user-facing work.>
 
 ## Stop rule
-If a check conflicts with the spec or can't be met, stop, set `needs-you` and report. Don't work around it. After two fix rounds that both fail, stop the same way.
+If a check conflicts with the spec or can't be met, stop, set `needs-you` and ask as the `ask-owner` skill says. Don't work around it. After two fix rounds that both fail, stop the same way.
 
 ## Docs it changes
 <paths, or "none">
