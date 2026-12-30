@@ -49,7 +49,7 @@ Done when every win has a home that was run, or a reason to be left out.
 
 ## 5. Hand it over
 
-Open one pull request in this repo. Its description lists each win, its evidence and its home, with a Verification check and its pass line: that description is its spec. A step for a jstack skill goes to julsgud/jstack as a change of its own, never into this pull request.
+Open one pull request in this repo. Its description lists each win, its evidence and its home, with a Verification check and its pass line: that description is its spec. A step for a jstack skill goes into a pull request on julsgud/jstack, never into this one: name it in the ask, and the owner merges it there.
 
 1. Verify it with the `verify` skill on its head, with the repo's check from AGENTS.md's **Agent skills** section passing there.
 2. Have it reviewed as the `review` skill says, and by the `review-architecture` skill too when it changes code. Fix or answer every finding.
