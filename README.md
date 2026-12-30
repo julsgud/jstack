@@ -14,7 +14,7 @@ bunx skills add mattpocock/skills --skill grilling diagnosing-bugs writing-for-a
 bunx skills add anthropics/skills --skill frontend-design --agent codex claude-code -y
 ```
 
-`dive` asks in rounds with `grilling`, `retro` writes in `writing-for-agents`'s style, and
+`dive` asks in rounds with `grilling`, `writing-for-agents` is the style for editing a skill or `AGENTS.md`, and
 `frontend-design` is there for UI work. The installer pins every skill in `skills-lock.json`;
 refresh them with `bunx skills update`. Don't edit an installed copy: change a jstack skill here,
 then update.
@@ -55,7 +55,7 @@ differ from their originals on purpose.
 | `review-architecture` | Architecture review of a pull request | |
 | `verify` | Run a spec's verification checks | |
 | `prune-test` | Find tests worth deleting | |
-| `retro` | Retrospective on a session | Fork of [mattpocock/skills: retro](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro), without `disable-model-invocation`, so agents can run it |
+| `retro` | Retrospective on a piece of work: a ranked list of proposed changes to the project, then to the skills | Started from [mattpocock/skills: retro](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro), rewritten for the plan-to-retro playbook |
 | `diagram-design` | Diagrams as self-contained HTML and SVG | Fork of [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design), reskinned to agent-os's web app |
 | `machine-load` | CPU, memory, disk and pressure of this machine and every linked T3 Code environment | |
 

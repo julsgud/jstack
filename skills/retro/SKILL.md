@@ -1,43 +1,59 @@
 ---
 name: retro
-description: "Conduct a retrospective on a coding session."
+description: Retrospective on a piece of work, ending in a ranked list of proposed changes to the project (its code, checks, docs and AGENTS.md) and to the shared skills it ran on. Use for /retro, an issue's Retro phase, or when the owner asks what went wrong.
 ---
 
-The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
+# Retro
+
+A retro reads one session to the end and finds what cost more than it should: minutes, review rounds, failed runs, messages from the owner. Each finding is a **lesson**, and the retro proposes a **home** for it: the place that would make the next piece of work go right without anyone being told. Most homes are in the **project**: its code, its checks, its docs. The rest are in the **shared skills** the work ran on. The result is a ranked **list** for the owner. The retro changes nothing itself: no fix, no commit, no issue filed.
+
+It runs the Retro steps in the `playbooks` skill's [plan-to-retro.md](../playbooks/plan-to-retro.md) and stops at its ✋. A `/retro` on work with no issue posts on its pull request, or answers in the chat when there is none.
 
 ## Steps
 
-1. Call the Skill tool with `writing-for-agents` for the writing style guide.
+Copy these into your todo list word for word. A skipped step stays there as `skip: <reason>`.
 
-2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
+1. **Read the session to the end.** With none named, it is this one. Read its transcript, not your memory of it or a summary: a summary drops the turns where things went wrong. Use the transcript tool AGENTS.md's **Agent skills** section names; for a T3 Code thread, `t3_thread_read`; otherwise the harness's log (`~/.claude/projects/<folder>/<session id>.jsonl`, `~/.codex/sessions/`). Read every message whole, skim the tool calls, and open each **turning point** (a failure, a correction, a wait, a message from the owner) far enough to see what happened. Then read the record as [issue-tracker.md](../plan/issue-tracker.md)'s **Read an issue** says, without the `--jq`, the pull request with its comments and checks (the reviews and verify reports live there), and what the owner was shown when they answered: the ask, and the page it linked, as the transcript holds them. Done when you have read the last message, opened every turning point, and every finding has the time (UTC) or line it stands on.
+2. **Find what cost more than it should.** Go through each place below. Done when each has a finding or "nothing", and every finding has its cost, counted from the transcript.
 
-3. Look for candidates for improvement in these categories.
+   **The project:**
+   - **The code**: a bug, a wrong assumption or a design flaw that review, verify or the owner found late; a part the change had to fight or work around; a risk the change leaves in the product, or one a reviewer noted that it left alone.
+   - **Checks**: a mistake a machine could have caught, caught instead by review, CI or the owner; a test that is slow or flaky; a local check that runs less than CI. Read the repo's check first (AGENTS.md's **Agent skills** section, its scripts, its CI): a check that exists but isn't wired, or passes when it shouldn't, is the finding. A repo with no **guardrail** (no pre-commit hook and no CI job running its check) is a finding of its own.
+   - **Docs**: an `AGENTS.md` line, README, design, plan or runbook that was stale, wrong, missing or hard to find; a fact the agent had to dig out of an old thread.
+   - **Tools and access**: a command typed by hand more than once, a slow call, output that flooded the context; a log, service or machine the agent couldn't see.
 
-- **Navigation**: how easy was it for the agent to find the right files? Are there hidden dependencies between files? Would a **navigation pointer** make it easier? _Use when_ the session took a long time to find a piece of information.
-- **Automated checks**: are there automated checks that could catch errors the agent made? Linting, typing, tests, filesystem linters? Read the repo's own check command first (its `package.json`/build-tool `lint`/`check` scripts, its CI workflow), so a check that already exists but sits unwired or silently broken is the finding, not a reinvention. A repo with no **guardrail** (no pre-commit hook and no CI job running its lint/typecheck/test command) is itself a finding: an un-linted repo is a standing missed opportunity, not a neutral default. _Use when_ the agent made a mistake an automated check could have caught, or the repo has no guardrail at all.
-- **Coding standards**: should the **reviewer agent** be given a new rule to enforce? Should an existing rule be removed or clarified? Classify the violation first: a **mechanical** one (a fixed syntactic pattern, a banned API, an import shape, a file-location rule) gets a deterministic check, full stop: a custom rule in the repo's own linter, a new pre-commit hook, or a new CI job, whichever the repo's language and existing guardrail make cheapest. Default to building the check over writing the rule. Reserve `CODING_STANDARDS.md` for genuine **judgement calls** (cross-file consistency, "matches the surrounding style," anything no guardrail could ever substitute for). _Use when_ the reviewer agent failed to catch a mistake.
-- **Global AGENTS.md**: are there any steering instructions that should be moved to coding standards (or automated checks) instead? _Use when_ the AGENTS.md file is particularly large - in the repo OR the user's global scope.
-- **Tool economy**: did the agent make expensive tool calls that could be streamlined? Is there any custom tooling (CLI's, MCP's) that is particularly token-inefficient? _Use when_ the agent made an expensive tool call.
-- **No-ops**: look for instructions in steering files that don't modify the agent's behavior. _Use when_ the steering files are large and unwieldy.
-- **Information access**: look for opportunities to increase the agent's access to information. Teeing dev server logs, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
+   **How the work ran:**
+   - **The plan**: where the spec was wrong or silent. A call the owner turned down at approval, a step Build changed, a check that couldn't be met.
+   - **Review**: a finding that came back after its fix, a round a check would have saved, a reviewer that failed or reported noise.
+   - **The owner's time**: each time the owner repeated, corrected or asked what something was; an ask they couldn't act on cold; a question the agent could have answered by looking.
+   - **The skills**: a skill or playbook step the agent broke, misread or skipped, even when it cost nothing this time.
+3. **Has it come back?** Read the five newest finished retros in this repo: the `### Retro` comments of `gh issue list --label retro --state closed --limit 5`, and any retro pull requests AGENTS.md's **Agent skills** section names. A finding already there means its home didn't hold: mark it a repeat, naming that retro, and its new home says why the old one failed. Done when every finding is marked new or repeat.
+4. **Propose each lesson's home.** Read main as it is now: a home built since the session is no change, naming its commit. Look in the project first, whatever place the finding came from: a plan that promised a check main can't pass is a fact about the project before it is a lesson for the `plan` skill. When a project change prevents this case and a skill change prevents the kind, propose both. Take the first that fits:
+   1. **The code**: the fix for a bug, a risk or a part that fights change.
+   2. **A check**, when a machine can tell: a lint rule, a test, or a step added to the repo's check command. A mechanical mistake (a banned API, an import shape, a file in the wrong place, a fixed pattern) always gets one, with a test that fails on the real mistake.
+   3. **The project's docs**: an `AGENTS.md` line (a pointer, or a standing rule for reviewers in its design or convention sections, where the `review` skill reads them; every agent reads it on every turn, so it holds nothing else), the README, a design, a plan, or one of the repo's own skills.
+   4. **A shared skill**, only when no project change would prevent it: the step in the skill the agent was reading at that moment. A jstack skill's home is julsgud/jstack, never the copy here, which `bunx skills update` overwrites.
 
-4. Present these candidates to the user, in order of severity.
+   A change bigger than a quick edit is proposed as a `backlog` issue for it. Look first whether the lesson is written down already: then the lesson is why this session missed it, and the home is where it stands or how it's worded. A cost outside every repo (the harness, a model's outage, billing) stays in What happened as `outside this repo: <where it lives>`. A lesson that stands on luck, or fits only this one piece of work, changes nothing and says why. Done when every finding has a home or a reason.
+5. **Rank the lists.** Order each What changes list by what it would save the next piece of work, most first, repeats ahead of the rest. Done when every lesson is on one, as a change or as no change with its reason.
+6. **Post it and ask.** Post the comment below on the record, then ask the owner, as the `ask-owner` skill says, which changes to take. Stop at the ✋: what gets built, and where, is the owner's call.
 
-## Reference
+## The comment
 
-### Implementation vs Review
+Plain words, for an owner who wasn't there, with times in UTC. A cause goes in only when you looked it up; until then, write what was seen.
 
-Remember that all work goes through two stages: implementation and review. The implementation agent has the most **context pressure**. They are responsible for exploration, writing code, and debugging failures.
+```markdown
+### Retro
 
-The review agent has the least context pressure - it receives a diff, so no exploration needed. It often does not need to write code or debug.
+**Summary.** <the problem, what was delivered with its pull request, whether the goal was met, and the owner's words on the result, if any>
 
-This means that the review agent should be responsible for imposing coding standards, not the implementation agent.
+**What happened.** <worst first, repeats before the rest>
+- **<the finding, in a few words>.** <what was seen, with its time, and what it cost>. <"Again: first in #<n>." when it is a repeat>
 
-### Files
+**What changes in <the repo>.** Proposed, nothing built or filed yet.
+1. **<the change>.** <its home: the code, a check, or a doc, as a quick edit or a `backlog` issue>. <what it would have saved this time>.
+2. **No change: <the lesson>.** <why>.
 
-You have access to several files in the repo:
-
-- `CLAUDE.md`/`AGENTS.md`: these files are pushed to the context window of any agent working in this repo. They should be used incredibly sparingly, usually only for **navigation pointers** to other files.
-- `CODING_STANDARDS.md`: this file is read during review, not implementation. Add **navigation pointers** to docs folders if the standards file gets more than 1,000 lines long.
-- Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
-- Skills: use skills for docs (since their description goes into the agent's context window), or for user-invoked commands. Follow the advice in the `writing-for-agents` skill.
+**What changes in the shared skills.** <"None." when the project took every lesson>
+1. **<the change>.** <the skill and its step, in julsgud/jstack or where the skill comes from>. <what it would have saved this time>.
+```
