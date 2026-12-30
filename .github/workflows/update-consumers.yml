@@ -1,0 +1,36 @@
+name: Update consumers
+
+# Every push that changes a skill refreshes jstack's skills in each repo that installs them.
+# The daily run catches up after a failed one. The repo list and the push token are secrets.
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**"]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-consumers
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Update each consumer
+        run: |
+          if [ -z "$GH_TOKEN" ] || [ -z "$JSTACK_CONSUMERS" ]; then
+            echo "::notice::JSTACK_SYNC_TOKEN or JSTACK_CONSUMERS is not set, so no repo was updated."
+            exit 0
+          fi
+          scripts/update-consumers.sh
+        env:
+          GH_TOKEN: ${{ secrets.JSTACK_SYNC_TOKEN }}
+          JSTACK_CONSUMERS: ${{ secrets.JSTACK_CONSUMERS }}

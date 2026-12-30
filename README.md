@@ -15,9 +15,23 @@ bunx skills add anthropics/skills --skill frontend-design --agent codex claude-c
 ```
 
 `dive` asks in rounds with `grilling`, `writing-for-agents` is the style for editing a skill or `AGENTS.md`, and
-`frontend-design` is there for UI work. The installer pins every skill in `skills-lock.json`;
-refresh them with `bunx skills update`. Don't edit an installed copy: change a jstack skill here,
-then update.
+`frontend-design` is there for UI work. The installer pins every skill in `skills-lock.json`.
+Don't edit an installed copy: change a jstack skill here.
+
+## Updates
+
+A push to `main` that changes a skill updates every repo that installs jstack, within minutes:
+[`update-consumers.yml`](.github/workflows/update-consumers.yml) runs
+[`scripts/update-consumers.sh`](scripts/update-consumers.sh), which refreshes jstack's skills in each
+repo and pushes the change to its `main`. It runs again daily, to catch up after a failed run.
+
+- Only jstack's skills move. Skills from other repos stay at their pinned commit until someone runs
+  `bunx skills update` in that repo by hand.
+- Only `.agents/skills/` and `skills-lock.json` are committed, so a repo's own `.claude/skills/`
+  stays as it is.
+- The repos are listed, space-separated, in the `JSTACK_CONSUMERS` secret, and pushed to with the
+  `JSTACK_SYNC_TOKEN` secret (a token with push access to each). To add a repo, install jstack in it
+  and add it to that secret.
 
 `machine-load` is about your machines, not a repo, so install it once per machine, for your user:
 
