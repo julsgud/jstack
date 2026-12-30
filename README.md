@@ -48,6 +48,9 @@ The skills hold no repo's facts. They read them from the **Agent skills** sectio
 - **Issue tracker**: the GitHub repo whose issues hold the work (see
   [`skills/plan/issue-tracker.md`](skills/plan/issue-tracker.md)).
 - **Checks**: the repo's full check command, and any coverage gate, extra suites or verify run.
+- **Its own agent runtime**, if it has one: how it starts reviewers and verifiers, and its page and
+  ask tools. These win over the skills' defaults (Artifacts, and reviewer CLIs on the Mac mini).
+- **For compound**: the script new tools copy, and where the owner's decisions are kept.
 - Anything else a skill asks for there, such as design rules or review judgement calls.
 
 ## Skills
@@ -69,6 +72,8 @@ differ from their originals on purpose.
 | `review-architecture` | Architecture review of a pull request | |
 | `verify` | Run a spec's verification checks | |
 | `prune-test` | Find tests worth deleting | |
+| `compound` | Build what worked in a thread into scripts, checks and skill steps | |
+| `read-thread` | A Claude Code or Antigravity thread as a timeline, for retros and compound | |
 | `retro` | Retrospective on a piece of work: a ranked list of proposed changes to the project, then to the skills | Started from [mattpocock/skills: retro](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro), rewritten for the plan-to-retro playbook |
 | `diagram-design` | Diagrams as self-contained HTML and SVG | Fork of [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design), reskinned |
 | `machine-load` | CPU, memory, disk and pressure of this machine and every linked T3 Code environment | |
@@ -81,6 +86,11 @@ Installed from their own repos, not from here:
 | `diagnosing-bugs` | [mattpocock/skills: diagnosing-bugs](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) |
 | `writing-for-agents` | [mattpocock/skills: writing-for-agents](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) |
 | `frontend-design` | [anthropics/skills: frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
+
+## Tests
+
+`bun test tests/` runs the tests of the skills' scripts. They live outside `skills/` so a repo installs
+only the scripts.
 
 ## Licenses
 

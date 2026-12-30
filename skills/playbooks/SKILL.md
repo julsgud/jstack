@@ -16,6 +16,7 @@ A playbook is one kind of work's steps, in order, with its ✋ stops for the own
 | Work that ends at the owner's decision, not a merge | [design-only.md](design-only.md) |
 | A question answered by reading, with nothing committed | [answer.md](answer.md) |
 | An open pull request's verification, run again on a new head | [verify-again.md](verify-again.md) |
+| A retro and compound together on a finished thread, ending in one pull request | [retro-and-compound.md](retro-and-compound.md) |
 
 When nothing fits, use plan-to-retro and say so: a retro that finds work which doesn't fit it proposes a new playbook here.
 

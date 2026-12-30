@@ -5,6 +5,7 @@
 #   DRY_RUN=1 prints what would change and pushes nothing.
 #
 # Only skills from julsgud/jstack move; skills from other sources stay at their pinned commit.
+# A skill new to jstack since the repo's last update is added to it.
 # Only .agents/skills/ and skills-lock.json are committed: a repo's own .claude/skills/ stays as it is.
 # Each commit's body lists the jstack commits it brings, so the repo's own history says what changed.
 # Repo names are masked in GitHub Actions logs, since this repo's logs are public.
@@ -12,6 +13,23 @@ set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 git -C "$root" fetch -q origin main 2>/dev/null || true
+
+# jstack skills a repo has never seen: on main, missing from its lock, and added after every commit
+# its lock pins. A skill that existed when the repo last updated and is missing was left out on purpose.
+new_skills() {
+  local lock=$1 name added pin seen
+  for name in $(git -C "$root" ls-tree --name-only origin/main skills/ | sed 's#^skills/##'); do
+    git -C "$root" cat-file -e "origin/main:skills/$name/SKILL.md" 2>/dev/null || continue
+    jq -e --arg n "$name" '.skills[$n]' "$lock" > /dev/null && continue
+    added=$(git -C "$root" log --diff-filter=A --format=%H origin/main -- "skills/$name/SKILL.md" | tail -1)
+    seen=""
+    for pin in $(jq -r '[.skills[] | select(.source == "julsgud/jstack") | .commit] | unique | .[]' "$lock"); do
+      if git -C "$root" merge-base --is-ancestor "$added" "$pin" 2>/dev/null; then seen=1; break; fi
+    done
+    [ -z "$seen" ] && echo "$name"
+  done
+  return 0
+}
 
 # The jstack commits that touched each skill whose hash changed between two lock files, oldest first.
 changes() {
@@ -46,6 +64,12 @@ for repo in $JSTACK_CONSUMERS; do
     cd "$dir/repo"
     bunx --bun skills update --source julsgud/jstack -p -y > update.log 2>&1 || { tail -5 update.log; exit 1; }
     rm -f update.log
+    new=$(new_skills skills-lock.json | tr '\n' ' ')
+    if [ -n "${new// /}" ]; then
+      # shellcheck disable=SC2086
+      bunx --bun skills add julsgud/jstack --skill $new --agent codex claude-code -y > add.log 2>&1 || { tail -5 add.log; exit 1; }
+      rm -f add.log
+    fi
     git show HEAD:skills-lock.json > "$dir/lock.old" 2>/dev/null || echo '{"skills":{}}' > "$dir/lock.old"
     git checkout -q -- .claude 2>/dev/null || true
     git clean -fdq -- .claude 2>/dev/null || true
