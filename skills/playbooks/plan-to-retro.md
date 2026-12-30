@@ -23,7 +23,7 @@ A `Design: <concern>` issue settles a precedent before any spec builds on it. It
 3. Checks pass for the head commit: the checks in AGENTS.md's **Agent skills** section, and the spec's verification, run by the verify skill. For a bug, the repro now passes. Verification passes on the head commit before the pull request is marked ready, never after the merge; CI fails a ready pull request whose head has no `### Verify of <short head>: pass` report.
 4. Reviewed, once step 3 passes on the head: the `review` and `review-architecture` skills, every finding fixed or answered. No pull request skips review.
 5. Marked ready once every review finding is answered, so CI runs once.
-6. ✋ The owner says go. Once CI is green on the head, set `needs-you`, draw a page of the code and ask for the go, as the `review` skill's step 5 says. Only a go for that head from the owner, the sous chef or the chef merges it, never CI or reviews alone; the agent that worked it then merges it.
+6. ✋ The owner says go. Once CI is green on the head, set `needs-you`, draw a page of the code and ask for the go, as the `review` skill's step 5 says. Only a go for that head from the owner, or from the coordinator session above you, merges it, never CI or reviews alone; the agent that worked it then merges it.
 
 ## Retro
 

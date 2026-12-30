@@ -2,7 +2,7 @@
 
 **The single source of truth for colors, typography, and tokens.** Every diagram draws from this — not from hex values inlined in other reference files. If you want to change the visual skin of Diagram Design, change this file.
 
-This skin is agent-os's web app theme: its grey paper and ink, its green accent and its code-blue links, so diagrams in the Chat tab look like the app. It's designed to look good out of the box; swap these values (or run [`onboarding.md`](onboarding.md)) and every new diagram inherits the new skin without touching any type-specific logic.
+This skin is grey paper and ink, a green accent and code-blue links. It's designed to look good out of the box; swap these values (or run [`onboarding.md`](onboarding.md)) and every new diagram inherits the new skin without touching any type-specific logic.
 
 To generate your own from a website URL, see [`onboarding.md`](onboarding.md).
 
@@ -16,19 +16,19 @@ Every token is referred to by **semantic role**, not by its hex value. Type refe
 
 | Role | Purpose | Default (light) | Default (dark) |
 |---|---|---|---|
-| `paper` | Page background, default node fill | `#f5f6f7` (web app bg) | `#131518` (web app bg) |
-| `paper-2` | Diagram container bg, secondary fill | `#ebedf0` | `#1b1e22` (web app surface) |
-| `ink` | Primary text, primary stroke | `#15181c` (web app text) | `#e8eaed` (web app text) |
-| `ink-strong` | High-contrast text on warm accent fills | `#0e1311` | `#0e1311` (web app accent-fg) |
-| `muted` | Secondary text, default arrow stroke | `#646b75` (web app text-muted) | `#9198a1` (web app text-muted) |
+| `paper` | Page background, default node fill | `#f5f6f7` | `#131518` |
+| `paper-2` | Diagram container bg, secondary fill | `#ebedf0` | `#1b1e22` |
+| `ink` | Primary text, primary stroke | `#15181c` | `#e8eaed` |
+| `ink-strong` | High-contrast text on warm accent fills | `#0e1311` | `#0e1311` |
+| `muted` | Secondary text, default arrow stroke | `#646b75` | `#9198a1` |
 | `soft` | Sublabels, boundary labels | `#58606a` | `#a7adb5` |
 | `rule` | Hairline borders | `rgba(21,24,28,0.12)` | `rgba(232,234,237,0.12)` |
-| `rule-solid` | Stronger borders, baselines | `#e1e4e8` (web app border) | `#2a2e34` (web app border) |
-| `accent` | Focal / 1–2 max per diagram | `#1c7b5a` (web app accent, oklch 0.52 0.1 165) | `#69d6aa` (web app accent, oklch 0.8 0.12 165) |
+| `rule-solid` | Stronger borders, baselines | `#e1e4e8` | `#2a2e34` |
+| `accent` | Focal / 1–2 max per diagram | `#1c7b5a` (oklch 0.52 0.1 165) | `#69d6aa` (oklch 0.8 0.12 165) |
 | `accent-tint` | Fill for accent-bordered boxes | `rgba(28,123,90,0.08)` | `rgba(105,214,170,0.10)` |
-| `link` | HTTP/API calls, external arrows | `#0550ae` (web app code-constant) | `#79c0ff` (web app code-constant) |
+| `link` | HTTP/API calls, external arrows | `#0550ae` | `#79c0ff` |
 
-> **Brand palette source:** agent-os's web app theme. `paper`, `ink`, `muted`, `rule-solid` and `accent` are its `--bg`, `--text`, `--text-muted`, `--border` and `--accent` (the oklch values converted to hex); `link` is its `--code-constant`. `paper-2`, `soft` and `ink-strong` are derived to cover roles the app doesn't name, and each is held to the contrast contract below. When the app's theme changes, change these rows with it.
+> **Derived tokens:** `paper-2`, `soft` and `ink-strong` are derived from the others to cover the roles they don't, and each is held to the contrast contract below.
 
 > **Note:** The pre-baked example HTML files in `assets/` were built under an earlier skin. Regenerating them against the current `style-guide.md` is a v5.1 task. New diagrams the skill produces will use the tokens above.
 

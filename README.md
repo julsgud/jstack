@@ -70,7 +70,7 @@ differ from their originals on purpose.
 | `verify` | Run a spec's verification checks | |
 | `prune-test` | Find tests worth deleting | |
 | `retro` | Retrospective on a piece of work: a ranked list of proposed changes to the project, then to the skills | Started from [mattpocock/skills: retro](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro), rewritten for the plan-to-retro playbook |
-| `diagram-design` | Diagrams as self-contained HTML and SVG | Fork of [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design), reskinned to agent-os's web app |
+| `diagram-design` | Diagrams as self-contained HTML and SVG | Fork of [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design), reskinned |
 | `machine-load` | CPU, memory, disk and pressure of this machine and every linked T3 Code environment | |
 
 Installed from their own repos, not from here:

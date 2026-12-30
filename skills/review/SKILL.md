@@ -6,27 +6,20 @@ description: "Code review of a pull request once the repo's check, and its verif
 The reviewers are Opus (`claude-opus-5-5`), Sol (`gpt-6.1-sol`) and Grok (`grok-4.7`), and the
 model family that wrote the change doesn't review it, so every review gets the other two. The one
 exception is a reviewer that fails: Sonnet stands in for it, whoever wrote the change (step 4). A change
-written on Opus (a Claude session) gets Sol and Grok; one written on Sol (a Codex session, or agent-os
-on its default model) gets Opus and Grok. The two review the same diff on the same two axes,
+written on Opus (a Claude session) gets Sol and Grok; one written on Sol (a Codex session) gets Opus and
+Grok. The two review the same diff on the same two axes,
 separately, and each report goes on the pull request as its own comment. The architecture review is
 its own skill, `review-architecture`, with the same reviewers: run it on the same head once this
 review's reports are posted. The two kinds stay apart so each reviewer keeps one point of view per
 pass.
 
-Both routes give a reviewer the same words: [reviewer.md](reviewer.md), then this skill's brief.
-Inside agent-os the reviewer type's prompt already holds those rules.
-
-- **Inside agent-os**, a chef de partie starts the reviewer types it is offered, which agent-os
-  already narrows to the two other families, as its type prompt says; `sonnet-reviewer` is offered
-  too, and waits for Grok to fail. Each starts at its commit, with
-  the local branch `base` at the commit in `/workspace/.review-base`, and has no network. Read
-  `origin/<base>` below as `base`, and `origin` as the remote `github`.
-- **Anywhere else**, the session runs the two CLIs below on the owner's Mac mini.
+A reviewer gets [reviewer.md](reviewer.md), then this skill's brief, and the session runs the two
+CLIs below on the owner's Mac mini. Where AGENTS.md's **Agent skills** section says this repo starts
+reviewers its own way, that wins over every Mac mini step below: start them that way.
 
 ## 1. Pin the change
 
-- Every agent gets its own pull request reviewed. Outside agent-os, the reviewers run on the owner's
-  Mac mini, where `claude`, `codex` and `grok` are signed in, so a session missing them, such as a
+- Every agent gets its own pull request reviewed. The reviewers run on the owner's Mac mini, where `claude`, `codex` and `grok` are signed in, so a session missing them, such as a
   cloud session, asks the project's coordinator session (`send_message` to `@parent`) to run this
   review in a session on the mini, naming the pull request and the family that wrote it, and waits
   for the two reports. A reviewer whose
@@ -126,7 +119,7 @@ standards, the earlier rounds, and this brief.
 > glossary, what changed and whether the code depends on it), then `## What I checked`, then
 > `VERDICT: APPROVE` or `VERDICT: CHANGES`. Under 600 words.
 
-Inside agent-os, start each offered reviewer type with that brief. On the mini, run the two of these
+On the mini, run the two of these
 from the families that didn't write the change:
 
 - Opus: `claude --print --model claude-opus-5-5 --permission-mode dontAsk --allowedTools 'Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*)' --no-session-persistence`
@@ -145,20 +138,17 @@ A reviewer fails when it ends with no report: a limit or credit error (402, bala
 a `model_error`, a crash, a timeout, or a CLI that is missing or signed out. Nothing waits on a
 limit, a balance or the owner: each failed reviewer is replaced or dropped at once, as below.
 
-- **On the mini**, take each failed reviewer on its own. A limit or credit error, or a missing or
+- **Each on its own.** Take each failed reviewer on its own. A limit or credit error, or a missing or
   signed-out CLI, gets no retry; any other failure gets one. If it still has no report, Sonnet stands
   in for it with the same prompt: the Opus command with `--model claude-sonnet-5-5`. It stands in
   even when Claude wrote the change: a review from the author's family beats a pull request waiting
   on credit. A stand-in that fails is not retried, and that reviewer's place stays empty.
-- **Inside agent-os**, a reviewer is restarted only as the chef de partie's prompt says. When Grok
-  still has no report, `sonnet-reviewer` stands in for it, once. Sonnet stands in only for Grok, so
-  any other reviewer with no report leaves its place empty.
 - **Enough reports.** One report, the reviewer's own or a stand-in's, is enough for each review
-  (code, and architecture) of that head. With none for a review, the pull request doesn't merge: tell the owner (inside agent-os, your parent) which
+  (code, and architecture) of that head. With none for a review, the pull request doesn't merge: tell the owner (or the agent that started you) which
   reviewers failed and why.
 - **The record.** A stand-in's report is headed
   `### Sonnet code review of <short head> (for <Sol|Grok|Opus>: <error>)`, plus
-  `(same family as the author)` when Claude wrote the change. Every failure, on either route, adds
+  `(same family as the author)` when Claude wrote the change. Every failure adds
   one line to the spec's `### Decisions` comment (the pull request's own, when the spec is the pull
   request) naming the reviewer that failed, its error, and who stood in or that its place stayed
   empty.
@@ -169,16 +159,12 @@ limit, a balance or the owner: each failed reviewer is replaced or dropped at on
   are posted for its head commit, or as many as step 4's **When a reviewer fails** leaves (a
   stand-in's report counts), and, when step 2 applies, each suite's comment shows it passing on that commit.
 - **A go before every merge.** Nothing merges on CI or reviews alone. Once CI is green on
-  the head and every finding is answered, set `needs-you`, ask for the go (a chef de partie asks its sous chef, as its prompt says; anyone else asks the owner as the `ask-owner` skill says), and draw a page of the code (a
-  `show` widget in agent-os, an Artifact elsewhere): every changed line of the diff, file by file with
+  the head and every finding is answered, set `needs-you`, ask for the go as the `ask-owner` skill says, and draw a page of the code
+  (an Artifact, or the page tool AGENTS.md's **Agent skills** section names): every changed line of the diff, file by file with
   a one-line caption each, a sensitive change's sensitive files first, and lockfiles, generated
   files, binaries and files over 3000 changed lines named but not shown. Above the code it says what
-  the change does, its tier, CI on the head, and each blocking finding with how it was answered. In
-  agent-os, draw the code with `show`'s `diff` rather than pasting it: `base` the sha in
-  `/workspace/.review-base`, `head` the head sha, and `files` a caption for each file, sensitive files
-  first; `html` holds only the part above the code. Never send a GitHub link in its place. Merge only
-  after a go for that head from the owner, or from the sous chef or the chef above you (outside
-  agent-os, the coordinator session), and record `Go: <short head> (<who>)` in the `### Decisions`
+  the change does, its tier, CI on the head, and each blocking finding with how it was answered. Never send a GitHub link in its place. Merge only
+  after a go for that head from the owner, or from the coordinator session above you, and record `Go: <short head> (<who>)` in the `### Decisions`
   comment with a link to their words. A push after the go needs a new page and a new go.
 - Post each report as its own comment, headed `### <Opus|Sol|Grok|Sonnet> code review of <short head>`. Don't
   merge or rerank the two: they're two opinions, and each keeps its two axes apart.

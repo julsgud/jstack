@@ -1,6 +1,6 @@
 # Spec review (Plan step 4)
 
-Two reviewers each review one spec version, separately: two of Opus, Sol and Grok, from the model families that didn't write the spec, as `review/SKILL.md` picks them. Run them the way that skill runs its reviewers, with the reviewer rules in the `review` skill's [reviewer.md](../review/reviewer.md) first and this brief instead of the code review brief. Inside agent-os, a chef de partie writes main's sha to `/workspace/.review-base` and starts the reviewer types it is offered. Anywhere else, a session without `claude`, `codex` and `grok` asks the coordinator to run them on the owner's Mac mini, with the commands in that skill's step 4.
+Two reviewers each review one spec version, separately: two of Opus, Sol and Grok, from the model families that didn't write the spec, as `review/SKILL.md` picks them. Run them the way that skill runs its reviewers, with the reviewer rules in the `review` skill's [reviewer.md](../review/reviewer.md) first and this brief instead of the code review brief. A session without `claude`, `codex` and `grok` asks the coordinator to run them on the owner's Mac mini, with the commands in that skill's step 4. Where AGENTS.md's **Agent skills** section says this repo starts reviewers its own way, start them that way.
 
 ## The brief
 

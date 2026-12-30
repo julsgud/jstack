@@ -13,7 +13,7 @@ that don't, and deletes them only after the owner says which.
 ## 2. Two auditors, separately and read-only
 
 The auditors are the two families other than the one running this skill, picked and prompted as the
-`review` skill says: inside agent-os, the reviewer types you are offered; on the Mac mini, two of Opus
+`review` skill says, which a repo that starts reviewers its own way overrides: on the Mac mini, two of Opus
 (`claude --print --model claude-opus-5-5 --permission-mode dontAsk --allowedTools 'Read,Grep,Glob' --no-session-persistence`),
 Sol (`codex exec --model gpt-6.1-sol --sandbox read-only -`) and Grok
 (`grok --model grok-4.7 --permission-mode dontAsk --no-subagents --disable-web-search --prompt-file <file>`).

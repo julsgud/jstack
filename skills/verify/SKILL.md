@@ -7,17 +7,13 @@ One verifier runs the checks under the spec's Verification heading. It comes fro
 
 ## Who starts it
 
-Inside agent-os, the chef de partie commits and pushes, writes the pull request base's sha to `/workspace/.review-base` after `git fetch github <base>`, and starts one verifier type it is offered, without `background`. The task is the brief below, plus the spec's Verification section.
-
-A browser check is a browser commis the chef de partie starts. A verifier starts no agents.
-
-Anywhere else, a fresh session runs the brief below. Reviewer types have no network and do not run the build or the tests, so they cannot run these checks.
+The agent that built the change commits and pushes, then starts one fresh session that runs the brief below, plus the spec's Verification section. Where AGENTS.md's **Agent skills** section says this repo starts verifiers its own way, start it that way. A verifier starts no agents.
 
 ## The brief
 
 Run only the checks in the spec's Verification section.
 
-For each check, run the scenario. A check on the real system runs the way AGENTS.md's **Agent skills** section says, never against production: inside agent-os, call the `verify` tool. Record pass or fail. Quote the "Pass when" line. Quote the output that meets it or misses it. Save that output under `/workspace/outbox`.
+For each check, run the scenario. A check on the real system runs the way AGENTS.md's **Agent skills** section says, never against production. Record pass or fail. Quote the "Pass when" line. Quote the output that meets it or misses it.
 
 Do not edit, commit, or push.
 
@@ -34,10 +30,8 @@ A check you could not run is a fail. Put the reason in Output.
 
 ## The report on the pull request
 
-The record is the `verify` commit status the host posts on the head after a full check: production
-agent-os after a castle verify run with no scenarios named, or `bun run verify` with none named on the
-host. CI reads that. The comment below is the
-readable summary, and stands in for the status only while statuses roll out.
+When AGENTS.md's **Agent skills** section names a commit status that records verification, that
+status is the record CI reads, and the comment below is its readable summary.
 
 Whoever started the verifier posts its answer on the pull request as one comment headed
 `### Verify of <short head>: <pass|fail|incomplete>`: `pass` when every check passed, `fail` when one

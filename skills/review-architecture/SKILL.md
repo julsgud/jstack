@@ -6,8 +6,8 @@ description: "Architecture review of a pull request once the repo's check passes
 The `review` skill's two reviewers, from the families that didn't write the change, review the same
 diff on one axis, Architecture, separately, and each report goes on the pull request as its own comment. It runs
 beside the `review` skill's code review, on the same head, and never repeats its Standards or Spec
-axes. Both routes, inside agent-os or on the Mac mini, run as the `review` skill says, with
-its [reviewer.md](../review/reviewer.md) and its caps on rounds.
+axes. It runs as the `review` skill says, with its [reviewer.md](../review/reviewer.md), its caps on
+rounds, and its rule for a repo that starts reviewers its own way.
 
 ## 1. Pin the change
 
@@ -69,7 +69,7 @@ Give each the same prompt: [reviewer.md](../review/reviewer.md), then the diff c
 > at most five nits; an empty review is a valid outcome. End with `VERDICT: APPROVE` or
 > `VERDICT: CHANGES`. Under 500 words.
 
-Inside agent-os, start each offered reviewer type with that brief. On the mini, run the two of these
+On the mini, run the two of these
 from the families that didn't write the change:
 
 - Opus: `claude --print --model claude-opus-5-5 --permission-mode dontAsk --allowedTools 'Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*)' --no-session-persistence`
