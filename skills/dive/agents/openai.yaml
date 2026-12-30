@@ -1,0 +1,5 @@
+interface:
+  display_name: "Dive"
+  short_description: "Go deeper on one section of the current plan and write a dive note that proposes the section's next version."
+policy:
+  allow_implicit_invocation: false

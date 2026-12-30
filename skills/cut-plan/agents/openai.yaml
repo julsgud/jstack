@@ -1,0 +1,5 @@
+interface:
+  display_name: "Cut plan"
+  short_description: "Fold the open dives into the plan, rewritten whole, with their decisions as plan text."
+policy:
+  allow_implicit_invocation: false
