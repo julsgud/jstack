@@ -116,7 +116,7 @@ standards, the earlier rounds, and this brief.
 > missing or partial, behavior nobody asked for, and requirements that look implemented but wrong,
 > each quoting the spec. A requirement missing or partial, a spec step marked done that the diff
 > doesn't do, or a spec check absent from the tests is always **BLOCKING**. Every finding gives `file:line`, the input that triggers it, and what is
-> expected against what happens, and is **BLOCKING** or **NIT**, with at most five nits. Skip what
+> expected against what happens, and is **BLOCKING** or **NIT**, with at most five nits. A **BLOCKING** finding on behavior also names the test or command that would show it fail. Skip what
 > lint, types, tests, CI and the design check in the brief already decide, and skip style, praise and
 > "worth confirming": what you can't show stays out. Before calling code drift from a rule or a
 > design, search the approved designs AGENTS.md's **Agent skills** section names for an owner call
@@ -184,6 +184,13 @@ limit, a balance or the owner: each failed reviewer is replaced or dropped at on
   merge or rerank the two: they're two opinions, and each keeps its two axes apart.
 - Check each blocking finding against the code yourself before acting on it, merging duplicates. A
   finding only one reviewer raised stays if it holds up: there is no majority vote.
+- **A run settles a blocking finding, not an argument.** When a test, a script or a command could
+  show it, run that on the head before you fix or answer it (writing it yourself when the reviewer
+  named none, and never against production), and paste the output in the answer: a run that shows
+  the failure keeps it blocking until a fix makes the same run pass, and a run that doesn't answers
+  it. Answer in words only a finding no run can show, such as a standards or design judgement, and
+  ask its reviewer to read the answer in the re-review. One its reviewer still holds after that
+  goes to the owner as a call.
 - Fix or answer every finding on the pull request. Before changing code, in whichever checkout:
   - Read the pull request's comments. If another session's `Taking` claim covers your files and no
     push has come after it, wait for that push or take other files.

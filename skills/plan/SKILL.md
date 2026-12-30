@@ -56,7 +56,7 @@ Short: agents follow long plans less. A spec holds interfaces, decisions and fil
   - Evidence: <what proves it done>
 
 ## Risks
-<one line, or "none known">
+<the fact the change is safe because of (two at most), each with the test or verification check under Checks that proves it on the real code; then each other risk in one line, or "none known">
 
 ## Checks
 **Tests.** <the failing repro or acceptance test first, then each test file and the case it gains. The whole suite runs.>

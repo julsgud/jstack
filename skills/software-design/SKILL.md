@@ -5,7 +5,7 @@ description: Design philosophy from A Philosophy of Software Design, written for
 
 # Software design
 
-Code is shaped to keep complexity down for whoever changes it next. Agents copy the code around them, so every change leaves behind the shape it wants copied. These rules name no project. The project's own guide fills in what they leave open. The guide names what matters, the model to copy, and the folders. Sources are John Ousterhout's *A Philosophy of Software Design* and Michael Feathers' seams.
+Code is shaped to keep complexity down for whoever changes it next. Agents copy the code around them, so every change leaves behind the shape it wants copied. These rules name no project. The project's own guide fills in what they leave open. The guide names what matters, the model to copy, and the folders. Sources are John Ousterhout's *A Philosophy of Software Design*, Michael Feathers' seams, and, for rules 16 to 19, Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) principles.
 
 ## Rules
 
@@ -24,6 +24,10 @@ Code is shaped to keep complexity down for whoever changes it next. Agents copy 
 13. **Copy the model, not the neighbour.** The project names a model module to copy. Code marked legacy is a shape to leave behind, even when it sits next to your change.
 14. **Design it twice, and show what became simpler.** For a new module or seam, sketch two interfaces that put the seam in different places, then say which won. In the pull request, name the decision the module now hides, show a caller that needs less knowledge, and name one likely change that now stays inside the module.
 15. **Comments say what the code can't.** A caller should be able to use a module without reading its code. Each class, and each exported type or interface, has a header comment. It says what a caller must know: what the thing is, its units, what a null or a refusal means, and what it changes. A method, a function or a value gets a comment only when its name and signature leave out something its caller needs. A method that implements a commented interface member needs none. Comments inside a body are rare. They say why, or what a tricky step does in a logical sense, not how. A comment describes the code as it is now. History, who decided, and where a value was copied from go in the commit message or the design doc, unless something truly needs pointing out. A comment describes the thing, not who uses it, because a second user makes it wrong. Process rules for agents live in the project's agent guide or a design doc, never in a comment. A comment may point to a design doc by path, and the path must exist. A comment that only repeats the name is improved or dropped. Where the project's guide asks for fewer comments, follow the guide.
+16. **Make operations idempotent.** An operation run again after a partial run ends in the same state. A retry, a resent event or a rerun job does its side effect once: record that the effect happened as part of doing it, or check for it before doing it. When the record can fail after the effect, the operation's contract comment says which it promises, at most once or at least once.
+17. **Explain the number.** Before you trust, report or act on a measured number (a speedup, a regression, a latency, an eval score), find what limits it, and rule out that it measured something other than the work.
+18. **Test the premise.** When two fixes that rest on one premise fail the same check, write the premise down and test it directly before a third fix.
+19. **Build the lever.** For repeated or bulk work (edits, migrations, analyses, checks), write the script, codemod or generator that does it or proves it, so a reviewer can run it again.
 
 ## Reviewing for depth
 
