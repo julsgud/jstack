@@ -61,7 +61,9 @@ const NOTICE =
 const SCHEDULED = /^\s*\[T3 Code: scheduled task\b/;
 const HANDOFF = /^\s*(?:Context handoff \(|Provider context handoff\.)/;
 const LAUNCHED = /^\s*The thread you launched,\s/;
-const REPORT = /^\s*Delegated task \S+ \((.*?)\) in child thread \S+ \[(\w+)\]:?\s*/;
+/** How T3 Code heads a delegate's report: the task's title in quotes, or, in older threads, in brackets after its id. */
+const REPORT =
+  /^\s*Delegated task (?:"(?<title>.*?)" \[(?<status>\w+)\](?: in child thread \S+)?(?: \(…\w+\))?|\S+ \((?<olderTitle>.*?)\) in child thread \S+ \[(?<olderStatus>\w+)\]):?\s*/;
 const TASK_STATUS_STUB = /^\.?\s*Use task_status with taskId (\S+) to read the result\.?\s*$/;
 const SHARED_BY = 5,
   MOST_LISTED = 12,
@@ -198,11 +200,13 @@ function recordUserMessage(
     lines.push(`  ${clock} failed: ${oneLine(summary, 200)}`);
   if (!text || NOTICE.test(text)) return;
   // Two delegates that finish together send one message.
-  for (const message of text.split(/^(?=Delegated task node:)/m)) {
+  for (const message of text.split(/^(?=Delegated task (?:node:|".*?" \[\w+\]))/m)) {
     const head = REPORT.exec(message),
-      body = message.slice(head?.[0].length ?? 0);
+      body = message.slice(head?.[0].length ?? 0),
+      title = head?.groups?.title ?? head?.groups?.olderTitle ?? '',
+      status = head?.groups?.status ?? head?.groups?.olderStatus;
     if (head) {
-      const index = reports.push({ title: head[1]!, text: body }) - 1;
+      const index = reports.push({ title, text: body }) - 1;
       const stub = TASK_STATUS_STUB.exec(body);
       if (stub) pendingReports.set(stub[1]!, index);
     }
@@ -213,7 +217,7 @@ function recordUserMessage(
           ? SCHEDULED_SNIPPET
           : 1500;
       lines.push(
-        `\n${clock} ${sender}: ${head ? `${head[1]} [${head[2]}] ${oneLine(body, 400)}` : oneLine(message, limit)}`,
+        `\n${clock} ${sender}: ${head ? `${title} [${status}] ${oneLine(body, 400)}` : oneLine(message, limit)}`,
       );
     }
   }

@@ -36,6 +36,22 @@ test("reports are not the owner's words, and two that came in one message are tw
     ['02-neon-review-of-496.md', 'Verdict: CHANGES\n'],
   ]);
 });
+test('a report whose task T3 Code names in quotes is one too, with or without its thread', () => {
+  const thread = read(
+    row(
+      'user',
+      'Delegated task "Review of #921 (Grok)" [completed] in child thread thread:delegated-task:command%3A1 (…2ab9):\nVERDICT: CHANGES, for "the "sold" half"\n' +
+        'Delegated task "Send the board" [completed] (…42bb): Both are there.',
+    ),
+  );
+  expect(linesWith(thread, 'OWNER')).toEqual([]);
+  expect(thread.reports).toEqual([
+    { title: 'Review of #921 (Grok)', text: 'VERDICT: CHANGES, for "the "sold" half"\n' },
+    { title: 'Send the board', text: 'Both are there.' },
+  ]);
+  const asked = read(row('user', 'Delegated task lists are too long, shorten them'));
+  expect(linesWith(asked, 'OWNER')).toHaveLength(1);
+});
 test("a report is saved without this machine's paths, which name its owner", () => {
   const checkout = '/Users/someone/.t3/worktrees/app/town-old-machines-5f4c';
   expect(withoutHome(`[card.ts](${checkout}/src/art/card.ts:211) and \`${checkout}/tools/ci.ts\``)).toBe(
